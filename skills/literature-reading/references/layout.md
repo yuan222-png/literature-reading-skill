@@ -1,6 +1,6 @@
 # HTML 阅读布局
 
-生成总结、逐图复述、中英对照全文时使用同一结构及 `assets/reading.css`（及可选的渐进增强脚本 `assets/reading.js`）。参考图只提供布局方向，不是文章内容或新增栏目来源。
+生成总结、图表解读、中英对照全文时使用同一结构及 `assets/reading.css`（及可选的渐进增强脚本 `assets/reading.js`）。参考图只提供布局方向，不是文章内容或新增栏目来源。
 
 ## 页面骨架
 
@@ -50,7 +50,7 @@
                 <header class="document-header reading-card">
                     <nav class="document-switcher" aria-label="阅读材料">
                         <a href="summary.html">论文总结</a>
-                        <a href="figures.html">图表解释</a>
+                        <a href="figures.html">图表解读</a>
                         <span aria-current="page">中英对照</span>
                     </nav>
                     <div class="card-body">
@@ -145,14 +145,14 @@
 </section>
 ```
 
-### 逐图导读与文献分析复述（`figures.html`）分组与卡片片段
+### 图表解读（`figures.html`）分组与卡片片段
 
-`figures.html` 使用 `<body data-document="figures">`，标题区 `.document-kicker` 为 `图表解释 · FIGURES`。每张图使用独立 `.source-section`；卡片内通过 `.figure-plate`（白底原图图版，支持纯 CSS `:target` 点击全屏放大）、`.figure-block[data-kind="guide"]`（图表导读）、`.knowledge-note`（赭石色外部基础知识便签）、`.panel-label`（子图徽标）与 `.figure-block[data-kind="analysis"]`（松绿底板作者分析区）建立清晰的视觉与认知边界：
+`figures.html` 使用 `<body data-document="figures">`，标题区 `.document-kicker` 为 `图表解读 · FIGURES & TABLES`。每张图使用独立 `.source-section`；卡片内通过 `.figure-plate`（白底原图图版，支持纯 CSS `:target` 点击全屏放大）、`.figure-block[data-kind="guide"]`（图表导读）、`.knowledge-note`（赭石色外部基础知识便签）、`.panel-label`（子图徽标）与 `.figure-block[data-kind="analysis"]`（松绿底板作者分析区）建立清晰的视觉与认知边界：
 
 ```html
 <section class="source-section" id="fig-1" aria-labelledby="fig-1-heading">
     <header class="section-heading">
-        <h2 id="fig-1-heading">Fig. 1</h2>
+        <h2 id="fig-1-heading">Fig.1</h2>
         <div class="section-original-title" lang="en">
             {{可选：原图英文简题}}
         </div>
@@ -167,9 +167,9 @@
                 <a
                     class="figure-zoom"
                     href="#fig-1-plate"
-                    aria-label="放大查看 Fig. 1"
+                    aria-label="放大查看 Fig.1"
                 >
-                    <img src="data:image/png;base64,..." alt="Fig. 1 原图" />
+                    <img src="data:image/png;base64,..." alt="Fig.1 原图" />
                 </a>
                 <a class="figure-close" href="#fig-1">关闭 ✕</a>
                 <figcaption>
@@ -207,7 +207,7 @@
 - **色彩与层次**：页面采用暖纸学术与期刊编辑排版风格，以暖米白纸张背景（`#f5f2ea` → `#f0ece2`）搭配顶部柔和光晕、暖白卡片（`#fffdf8`）、深墨正文（`#222825`）与单一松绿强调色（`#2f5e4f`）构建视觉节奏。通过字号阶梯、留白与 1px 细线组织信息，避免粗重边框与高饱和色块。自动适配系统深色模式（`prefers-color-scheme: dark`）与打印样式（`@media print`）。
 - **中西文分区字体与字号阶梯**：论文主标题 `h1` 采用展示衬线字体栈（`Source Serif 4` / `Charter` / `Noto Serif CJK SC`），章节标题与中文正文采用无衬线字体栈（系统西文无衬线居前，`PingFang SC` / `Noto Sans CJK SC` / `Microsoft YaHei` 居后），英文原文列 `.parallel-cell[lang="en"]` 与英文引文采用学术衬线字体（`Charter` / `Source Serif 4` / `Georgia`），公式使用数学字体栈（`STIX Two Math` / `Cambria Math`）。正文 18px，图注与表格 16px，界面与导航 15px，元信息与页码定位 14px（启用 `tabular-nums` 等宽数字），微标签 12.5px。
 - **编辑式标题区**：标题区直接排布在暖纸背景上，不套封闭外框。顶部放置胶囊式分段控制器 `.document-switcher`（自动带 `01 / 02 / 03` 编号，当前页为松绿实心胶囊）；下方依次为带松绿短横线的 `.document-kicker`、衬线大标题 `h1`，以及顶部细线分隔的 `.paper-meta` 元信息网格（原文若仅有一行简短来源信息，也可使用 `<div class="locator">`）。只展示原文实际具有的元信息字段，不虚构缺失项。
-- **侧边栏与行宽控制**：左侧目录沿 1px 细竖线排列，整体布局在视口居中；单栏文档（总结、逐图复述）正文列最大宽度为 `920px`，中英对照自动扩展为 `1360px` 以容纳双栏。宽屏下折叠左侧目录时，侧栏自动收窄为 `48px` 的竖排“阅读导航”细轨，正文随之舒展；窄屏保留左侧细轨，三页切换自然适配，中英对照按英文、中文上下排列。
+- **侧边栏与行宽控制**：左侧目录沿 1px 细竖线排列，整体布局在视口居中；单栏文档（总结、图表解读）正文列最大宽度为 `920px`，中英对照自动扩展为 `1360px` 以容纳双栏。宽屏下折叠左侧目录时，侧栏自动收窄为 `48px` 的竖排“阅读导航”细轨，正文随之舒展；窄屏保留左侧细轨，三页切换自然适配，中英对照按英文、中文上下排列。
 
 ## 卡片、图版与双栏账本
 
@@ -227,17 +227,17 @@
 | 文件           | `body[data-document]` | 一级分组与导航                                                              | 锚点                                                                                          |
 | -------------- | --------------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | summary.html   | `summary`             | 研究背景 → 研究内容 → 研究方法 → 研究目的 → 研究结论；仅这五项且顺序固定    | summary-background、summary-content、summary-methods、summary-objectives、summary-conclusions |
-| figures.html   | `figures`             | Fig. 1 → Fig. 2 → …；按本篇实际图号与顺序，每张图一个目录项                 | fig-1、fig-2 等，补充图可用 fig-s1 等                                                         |
+| figures.html | `figures` | Fig.1、Table.1 等按原文图表出现顺序混排，每图或表一项 | fig-1、table-1 等 |
 | bilingual.html | `bilingual`           | 原文实际章节及小节，保留编号、层级与顺序；只有原文无可靠标题时才按 PDF 页码 | 与原文结构对应的稳定 ASCII ID                                                                 |
 
 - 总结五栏标题与导航始终保留；原文没有对应表述时，仅保留该栏标题及锚点，正文留空，不增加“未报告”等文字或虚构来源卡片。不另加子导航或其他内容栏目。
-- 逐图文件中，每张图的“图表导读”和“文献中的分析与结论”均留在该图分组内，分别使用 `.figure-block[data-kind="guide"]` 与 `.figure-block[data-kind="analysis"]`。导读中的外部知识放在 `.knowledge-note` 内并标为“基础知识补充（外部来源）”，就近附出处链接；作者分析保留本篇来源定位，两者不得混写。导航仍只列整图，不另列这两部分、子图、基础知识、资料来源、表格专题、原文章节或页码组。无编号图形仅按原有图名标识。
+- 每张图或表均有独立的 `.source-section`。按原文实体出现顺序生成同一份目录与正文，使用 Fig.1、Table.1 等无空格标题。续表与子图不另列目录。表格沿用上方图卡结构，将图版换为 `.table-scroll` 内的完整表格，使用 caption、thead、tbody 和行列表头并保留表注。导读与文献分析沿用 guide、analysis 两块，外部基础知识及出处放在导读内的 `.knowledge-note`。作者分析仅依原文并注明位置。
 - 中英对照可在目录标题中附原节名的中文译名，不自创“图表精读”“术语”等导航组。原图表和页码定位保留在相应原文位置，不重新组织成图号目录。长章节内部可使用 `<h4 class="page-heading">PDF 第 N 页</h4>` 作页码分隔，不改写原文目录。
 
 ## 导航与渐进增强规则
 
 - 标题区顶部的“阅读材料”导航用于三份页面间切换，按 SKILL.md“三份阅读材料互相跳转”的规则生成。当前页入口使用带 `aria-current="page"` 的 `<span>`，其余已生成页面使用同目录相对链接 `<a>`。分阶段交付时，待生成入口先用普通 `<span>` 文本，每完成一页同步更新已有页面；仅交付部分阶段时，入口随实际生成文件确定。
 - 为实际生成的章节、小节、页码组、段落以及图表生成唯一且稳定的 ASCII ID，目录链接使用对应 `#id`。
-- 目录与各文件规定的分组顺序一致：总结按五栏固定顺序，逐图复述按原图号顺序，中英对照按原文章节及小节顺序。除总结必须保留的五栏外，不生成无内容的目录分组；目录只链接本文件存在的目标。
+- 目录与各文件规定的分组顺序一致：总结按五栏固定顺序，图表解读按原文图表混排顺序，中英对照按原文章节及小节顺序。除总结必须保留的五栏外，不生成无内容的目录分组；目录只链接本文件存在的目标。
 - `details#reading-navigation` 默认展开，用户可通过鼠标或键盘在左栏内折叠为竖排细轨；所有屏宽下侧栏均 fixed 在屏幕左侧，长目录独立滚动，正文始终位于其右侧并预留足够空间。保留无需脚本即可工作的锚点跳转、图片灯箱放大（`:target`）与返回目录入口。
 - 内嵌的 `assets/reading.js` 仅作可选的离线渐进增强：滚动时自动高亮左侧目录的当前章节（设置 `aria-current="location"`），并在窄屏（`≤760px`）初次打开时自动折叠左侧目录为竖排细轨。禁用脚本后全部内容与导航依然完整可用；不得用脚本覆盖字体、字号或版式。
